@@ -8,6 +8,7 @@ import { ChatOpenAI } from "@langchain/openai";
 import { loadEnv } from "./env";
 import { ChatGoogleGenerativeAI } from "@langchain/google-genai";
 import { ChatGroq } from "@langchain/groq";
+import { ChatAnthropic } from "@langchain/anthropic";
 
 export type Provider = "openai" | "gemini" | "groq" | "antropic";
 
@@ -46,6 +47,16 @@ export function createChatModel(): { provider: Provider; model: any } {
       provider: "groq",
       model: new ChatGroq({
         model: "llama-3.1-8b-instant",
+        ...base,
+      }),
+    };
+  }
+
+  if (forced === "antropic" || (!forced && hasAntropic)) {
+    return {
+      provider: "antropic",
+      model: new ChatAnthropic({
+        model: "claude-3-5-sonnet-20241022",
         ...base,
       }),
     };

@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const AskResultSchema = z.object({
-  summary: z.string().min(2).max(500), //short summary 2-500
+  summary: z.string().min(2).max(200), //short summary 2-200
   confidence: z.number().min(0).max(1), //0-1
 });
 
